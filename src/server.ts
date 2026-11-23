@@ -1,6 +1,6 @@
 import type { Plugin, Rpc } from "@opencode/plugin"
 import { RecipeApprovals } from "./approvals"
-import { isolatedProfile } from "./isolation"
+import { resolveProfile } from "./isolation"
 import { ManagementError, VaultManagement } from "./management"
 import { dispatchBuild } from "./recipes"
 import { SecretsRpc } from "./rpc"
@@ -33,7 +33,7 @@ const ok = async (result: Promise<void>) => { await result; return { ok: true as
 // The injected transport is a trusted, in-process test seam only. No config,
 // RPC or agent argument can select an endpoint or override the adapter.
 export async function setupSecrets(ctx: Context, transport?: typeof fetch) {
-  const profile = await isolatedProfile(ctx.location.directory)
+  const profile = await resolveProfile(ctx.location.directory)
   if (!profile) return
   let store = stores.get(profile.root)
   if (!store) { store = createStore(profile.vault); stores.set(profile.root, store) }

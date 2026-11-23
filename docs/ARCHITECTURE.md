@@ -1,11 +1,16 @@
 # Secrets architecture (work in progress)
 
-The server wiring is available only in an explicitly opted-in disposable
-OpenCode 2.3.2 profile. It requires `OPENCODE_SECRETS_ISOLATED_PROFILE`,
-matching `OPENCODE_TEST_HOME`, a contained canonical config and project,
-and the profile's own `opencode.db`. It writes only to the profile's
-`isolated-vault` directory. The shared profile cannot register vault RPC
-or recipe tools. The Desktop pane has lifecycle, creation/list/detail,
+`resolveProfile` (`src/isolation.ts`) chooses the vault location:
+- **Normal profile:** server wiring is enabled and writes to the per-user
+  `vaultDirectory()`. An absolute `OPENCODE_SECRETS_DIR` overrides it (owner
+  decision 2026-11-23).
+- **Disposable test profile:** set `OPENCODE_SECRETS_ISOLATED_PROFILE`. It must
+  validate fully: matching `OPENCODE_TEST_HOME`, a contained canonical config and
+  project, and the profile's own `opencode.db`. It then writes only to the
+  profile's `isolated-vault` directory. If validation fails, the plugin registers
+  no vault RPC or tools and never falls back to the user vault.
+
+The Desktop pane has lifecycle, creation/list/detail,
 recipe editing, approvals, Activity and Settings; it shows an unavailable
 state when vault RPC is absent. The renderer persists only the selected tab.
 Confirmation and reveal state are local to the detail view, and leaving

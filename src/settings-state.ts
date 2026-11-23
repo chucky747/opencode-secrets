@@ -8,6 +8,8 @@ export type IdleMinutes = 0 | 15 | 60 | 240
 export type PassphraseChange = { old: string; next: string; confirmation: string }
 export const RESET_CONFIRMATION = "RESET VAULT"
 export const ISOLATED_VAULT_FOLDER = "isolated-vault"
+/** Shown in Settings; the server resolves the actual per-platform path (see vaultDirectory). */
+export const DATA_FOLDER = "opencode-secrets"
 
 export function idleMinutes(value: string): IdleMinutes | undefined {
   return IDLE_OPTIONS.some((option) => option.value === value) ? Number(value) as IdleMinutes : undefined

@@ -1,6 +1,6 @@
 import type { Context, DialogHandle } from "@opencode/plugin/gui"
 import { createSignal, onCleanup, Show } from "solid-js"
-import { canChangePassphrase, confirmVaultReset, idleMinutes, IDLE_OPTIONS, ISOLATED_VAULT_FOLDER, RESET_CONFIRMATION, type IdleMinutes, type PassphraseChange } from "../settings-state"
+import { canChangePassphrase, confirmVaultReset, DATA_FOLDER, idleMinutes, IDLE_OPTIONS, RESET_CONFIRMATION, type IdleMinutes, type PassphraseChange } from "../settings-state"
 import { passphraseState } from "../view-state"
 
 type SettingsActions = {
@@ -79,8 +79,8 @@ export function VaultSettings(props: {
           <ui.Select label="Auto-lock" options={IDLE_OPTIONS} value={String(draft() ?? props.idle)}
             onChange={(value) => setDraft(idleMinutes(value))} disabled={busy()} />
         </ui.SettingsRow>
-        <ui.SettingsRow title="Data directory" description="Relative to the isolated profile home.">
-          <code>~/{ISOLATED_VAULT_FOLDER}</code>
+        <ui.SettingsRow title="Data directory" description="Your per-user app data folder. Set OPENCODE_SECRETS_DIR to use another absolute path.">
+          <code>{DATA_FOLDER}</code>
         </ui.SettingsRow>
       </ui.SettingsSection>
       <Show when={error()}><p role="alert" class="opencode-secrets-error">{error()}</p></Show>

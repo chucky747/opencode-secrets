@@ -1,13 +1,25 @@
 import { realpath } from "node:fs/promises"
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path"
 import { ISOLATED_VAULT_FOLDER } from "./settings-state"
+import { vaultDirectory } from "./vault"
 
 function strictlyWithin(root: string, candidate: string) {
   const path = relative(root, candidate)
   return path !== "" && path !== ".." && !path.startsWith(`..${sep}`) && !isAbsolute(path)
 }
 
-/** No normal/global-profile activation path. Only explicit, process-local test profiles. */
+/**
+ * Where this server's vault lives. Without a test opt-in this is the normal
+ * per-user vault directory. With `OPENCODE_SECRETS_ISOLATED_PROFILE` set, the
+ * disposable profile must validate completely, or the plugin stays inert. A
+ * broken test profile never falls back to the real vault.
+ */
+export async function resolveProfile(location: string, env: NodeJS.ProcessEnv = process.env) {
+  if (env.OPENCODE_SECRETS_ISOLATED_PROFILE !== undefined) return isolatedProfile(location, env)
+  try { return { root: "user", vault: vaultDirectory(process.platform, env) } } catch { return undefined }
+}
+
+/** Explicit, process-local disposable test profile. */
 export async function isolatedProfile(location: string, env: NodeJS.ProcessEnv = process.env) {
   const root = env.OPENCODE_SECRETS_ISOLATED_PROFILE
   const config = env.OPENCODE_CONFIG_DIR

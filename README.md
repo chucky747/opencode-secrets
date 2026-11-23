@@ -5,10 +5,13 @@ API-key and token vault. Credentials can be restricted to projects and assigned
 an Ask, Always allow, or Deny policy. Agents request named build recipes, not
 secret values.
 
-**Development preview.** Use synthetic values only in a disposable profile.
-The shared profile does not register vault RPC or agent tools. Loading the
-package in an ordinary profile may show the sidebar, but the service will be
-unavailable. No other plugin is required.
+The vault and its three agent tools (`secrets.list`, `secrets.run`,
+`secrets.request`) load in your normal profile. The vault is stored in a
+per-user directory (see [SECURITY.md](SECURITY.md)); on Windows that is
+`%LOCALAPPDATA%\opencode-secrets`. Create the vault from the panel with your
+own passphrase. There is no passphrase recovery. Read
+[SECURITY.md](SECURITY.md) for what the vault does and does not protect
+against. No other plugin is required.
 
 ## Build and load
 

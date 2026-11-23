@@ -1,6 +1,13 @@
 # Security boundary
 
-This plugin is not enabled for real credentials yet.
+The vault is enabled in your normal OpenCode profile. Its data lives in the per-user directory:
+- Windows: `%LOCALAPPDATA%\opencode-secrets`
+- macOS: `~/Library/Application Support/opencode-secrets`
+- Linux: `$XDG_DATA_HOME/opencode-secrets`, or `~/.local/share/opencode-secrets` if that is unset
+
+An absolute `OPENCODE_SECRETS_DIR` overrides that location. Test runs opt in to a disposable profile with
+`OPENCODE_SECRETS_ISOLATED_PROFILE`. A test profile that fails validation leaves the plugin inert; it never
+falls back to your real vault. Read the limits below before storing a real token.
 
 ## Protected channels
 

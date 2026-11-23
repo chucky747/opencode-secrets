@@ -17,17 +17,17 @@
       "verified": "2026-11-23"
     },
     "dedicated-tool-original": {
-      "applied": "2026-11-23T16:00:52+00:00",
+      "applied": "2026-11-23T17:08:53+00:00",
       "note_sha256": "5148e3a252e82537d8fe9cf833d7a7d92f8318c4b11d4af530c2cc7663b3ce36",
       "origin": "user-instruction",
       "review": {
         "basis": "user-instruction",
-        "recorded": "2026-11-23T16:00:52+00:00",
-        "reference": "planning conversation 2026-11-22; sources re-reviewed 2026-11-23 after the ARCHITECTURE host-facts table rewrite"
+        "recorded": "2026-11-23T17:08:53+00:00",
+        "reference": "sources re-reviewed 2026-11-23 after the owner chose to enable Secrets in the normal profile"
       },
       "sources": {
-        "SECURITY.md": "5a6314acc2da0b91de256e614562f716ea86088fda829e37c5c2d83f2b0d9f19",
-        "docs/ARCHITECTURE.md": "49386e25153ee906c849f79dc0bc4656591c2b4a2419813558ef73605bd51a73"
+        "SECURITY.md": "3c9f2e91ec0fadb12f22a04c65c630b7355a60efad4fe5df68212351b070069e",
+        "docs/ARCHITECTURE.md": "2a46b6a4314ba49ae649225247bd9ae5747c50de94e431ee393a282f638a60d1"
       },
       "updated": "2026-11-22",
       "verified": "2026-11-23"
@@ -81,50 +81,50 @@
       "verified": "2026-11-23"
     },
     "shell-delivery-proposal": {
-      "applied": "2026-11-23T16:00:52+00:00",
+      "applied": "2026-11-23T17:08:53+00:00",
       "note_sha256": "0ab8fa0414d731cbb92fb4c08ceb4f855e55a59157da91ee51374dd6532f5272",
       "origin": "user-instruction",
       "review": {
         "basis": "user-instruction",
-        "recorded": "2026-11-23T16:00:52+00:00",
-        "reference": "planning conversation 2026-11-22; sources re-reviewed 2026-11-23 after the ARCHITECTURE host-facts table rewrite"
+        "recorded": "2026-11-23T17:08:53+00:00",
+        "reference": "sources re-reviewed 2026-11-23 after the owner chose to enable Secrets in the normal profile"
       },
       "sources": {
-        "SECURITY.md": "5a6314acc2da0b91de256e614562f716ea86088fda829e37c5c2d83f2b0d9f19",
-        "docs/ARCHITECTURE.md": "49386e25153ee906c849f79dc0bc4656591c2b4a2419813558ef73605bd51a73"
+        "SECURITY.md": "3c9f2e91ec0fadb12f22a04c65c630b7355a60efad4fe5df68212351b070069e",
+        "docs/ARCHITECTURE.md": "2a46b6a4314ba49ae649225247bd9ae5747c50de94e431ee393a282f638a60d1"
       },
       "updated": "2026-11-22",
       "verified": "2026-11-23"
     },
     "token-only": {
-      "applied": "2026-11-23T15:36:05+00:00",
+      "applied": "2026-11-23T17:08:54+00:00",
       "note_sha256": "b6a4f37afe3eb4581200acdb03889ffaab27300066b82a2e7d1a97eec9f58249",
       "origin": "user-instruction",
       "review": {
         "basis": "user-instruction",
-        "recorded": "2026-11-23T15:36:05+00:00",
-        "reference": "planning conversation 2026-11-22; sources re-reviewed 2026-11-23 after additive scrubber commit 0696648"
+        "recorded": "2026-11-23T17:08:54+00:00",
+        "reference": "sources re-reviewed 2026-11-23 after the owner chose to enable Secrets in the normal profile"
       },
       "sources": {
-        "README.md": "5a52b909738282800764650a8b0504ac09c8b0dd22bc6b9eb93000530f25e9a7",
+        "README.md": "7f6f6e274db556e9af0ddaf5abccc3d58440bedbf5d20d2c50d31d2c105ef214",
         "src/vault.ts": "852e398f363fbc86395018ab89c4c69210acad5bb1034801a03f0dc4d02ef36b"
       },
       "updated": "2026-11-22",
       "verified": "2026-11-23"
     },
     "trusted-build-recipes": {
-      "applied": "2026-11-23T15:36:05+00:00",
+      "applied": "2026-11-23T17:08:54+00:00",
       "note_sha256": "e03100711cf0614e96d814ca7b27b5f1b3f0e6949793a05c36c199464dc7d060",
       "origin": "user-instruction",
       "review": {
         "basis": "user-instruction",
-        "recorded": "2026-11-23T15:36:05+00:00",
-        "reference": "planning conversation 2026-11-22; sources re-reviewed 2026-11-23 after additive scrubber commit 0696648"
+        "recorded": "2026-11-23T17:08:54+00:00",
+        "reference": "sources re-reviewed 2026-11-23 after the owner chose to enable Secrets in the normal profile"
       },
       "sources": {
-        "SECURITY.md": "5a6314acc2da0b91de256e614562f716ea86088fda829e37c5c2d83f2b0d9f19",
+        "SECURITY.md": "3c9f2e91ec0fadb12f22a04c65c630b7355a60efad4fe5df68212351b070069e",
         "src/recipes.ts": "2ce8df74e65a9ea7c771e54094b9ad53e2ac02c21b91467847030290201ae003",
-        "src/server.ts": "d25f26f1174526c46e763fd06591b01a466f0701f1b5356141aa7d2380f2c6c4"
+        "src/server.ts": "4b5175061b674e50e2bf5c497dbf79b9a80239bc95c8a723607d49d0a3b665db"
       },
       "updated": "2026-11-22",
       "verified": "2026-11-23"
