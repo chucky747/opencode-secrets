@@ -21,3 +21,5 @@ No repository memory notes have been indexed yet. Add a short row here for each 
 - [Initial dedicated tool over global shell injection (superseded)](docs/memory/dedicated-tool-original.md)
 
 - [Use fixed trusted build recipes, never credential-bearing shells](docs/memory/trusted-build-recipes.md)
+
+- [Enable the vault in the normal profile](docs/memory/enabled-normal-profile.md)

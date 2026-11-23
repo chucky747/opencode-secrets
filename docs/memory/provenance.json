@@ -32,6 +32,22 @@
       "updated": "2026-11-22",
       "verified": "2026-11-23"
     },
+    "enabled-normal-profile": {
+      "applied": "2026-11-23T17:09:36+00:00",
+      "note_sha256": "5484f96e4c9922d7de235f2054fa6ffb9604eb1b07fb6e6304b9b20cdc9066e2",
+      "origin": "user-instruction",
+      "review": {
+        "basis": "user-instruction",
+        "recorded": "2026-11-23T17:09:36+00:00",
+        "reference": "question-tool answer 2026-11-23: Enable it for real use"
+      },
+      "sources": {
+        "SECURITY.md": "3c9f2e91ec0fadb12f22a04c65c630b7355a60efad4fe5df68212351b070069e",
+        "src/isolation.ts": "c31ff0605641ae91381bc607a48507b1b2a5eba5e82ebe7bd34614cf2055e0b9"
+      },
+      "updated": "2026-11-23",
+      "verified": "2026-11-23"
+    },
     "passphrase-vault": {
       "applied": "2026-11-23T15:36:04+00:00",
       "note_sha256": "01cc195f54c47d2dda8192cd57d633194ca878906091dcc50ea25b0710684b63",
