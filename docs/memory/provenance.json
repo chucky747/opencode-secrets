@@ -17,17 +17,17 @@
       "verified": "2026-11-23"
     },
     "dedicated-tool-original": {
-      "applied": "2026-11-23T15:36:04+00:00",
+      "applied": "2026-11-23T16:00:52+00:00",
       "note_sha256": "5148e3a252e82537d8fe9cf833d7a7d92f8318c4b11d4af530c2cc7663b3ce36",
       "origin": "user-instruction",
       "review": {
         "basis": "user-instruction",
-        "recorded": "2026-11-23T15:36:04+00:00",
-        "reference": "planning conversation 2026-11-22; sources re-reviewed 2026-11-23 after additive scrubber commit 0696648"
+        "recorded": "2026-11-23T16:00:52+00:00",
+        "reference": "planning conversation 2026-11-22; sources re-reviewed 2026-11-23 after the ARCHITECTURE host-facts table rewrite"
       },
       "sources": {
         "SECURITY.md": "5a6314acc2da0b91de256e614562f716ea86088fda829e37c5c2d83f2b0d9f19",
-        "docs/ARCHITECTURE.md": "0024f83cd63b9a753503757e661702591070d82dd11c1d67dd3033314082b4cf"
+        "docs/ARCHITECTURE.md": "49386e25153ee906c849f79dc0bc4656591c2b4a2419813558ef73605bd51a73"
       },
       "updated": "2026-11-22",
       "verified": "2026-11-23"
@@ -81,17 +81,17 @@
       "verified": "2026-11-23"
     },
     "shell-delivery-proposal": {
-      "applied": "2026-11-23T15:36:05+00:00",
+      "applied": "2026-11-23T16:00:52+00:00",
       "note_sha256": "0ab8fa0414d731cbb92fb4c08ceb4f855e55a59157da91ee51374dd6532f5272",
       "origin": "user-instruction",
       "review": {
         "basis": "user-instruction",
-        "recorded": "2026-11-23T15:36:05+00:00",
-        "reference": "planning conversation 2026-11-22; sources re-reviewed 2026-11-23 after additive scrubber commit 0696648"
+        "recorded": "2026-11-23T16:00:52+00:00",
+        "reference": "planning conversation 2026-11-22; sources re-reviewed 2026-11-23 after the ARCHITECTURE host-facts table rewrite"
       },
       "sources": {
         "SECURITY.md": "5a6314acc2da0b91de256e614562f716ea86088fda829e37c5c2d83f2b0d9f19",
-        "docs/ARCHITECTURE.md": "0024f83cd63b9a753503757e661702591070d82dd11c1d67dd3033314082b4cf"
+        "docs/ARCHITECTURE.md": "49386e25153ee906c849f79dc0bc4656591c2b4a2419813558ef73605bd51a73"
       },
       "updated": "2026-11-22",
       "verified": "2026-11-23"
