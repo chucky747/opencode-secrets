@@ -5,6 +5,7 @@ import { isAbsolute, join, posix, win32 } from "node:path"
 import { decrypt, deriveKey, encrypt, generateKey, generateSalt, itemAad, readScryptParameters, SCRYPT_DEFAULT, unwrapKey, wrapKey, type Envelope, type ScryptParameters } from "./crypto"
 import { projectMatches, validateVariable, type AccessPolicy } from "./policy"
 import { parseRecipe, type BuildRecipe } from "./recipes"
+import { makeRedactor, type RedactionSource } from "./redact"
 import { validPassphrase } from "./validation"
 export { validPassphrase } from "./validation"
 
@@ -466,6 +467,29 @@ export class Vault {
     } finally {
       dek.fill(0)
     }
+  }
+
+  /**
+   * Trusted in-process scrubber only. Returns undefined while locked or empty,
+   * so the scrubber set is empty after lock. Decrypted buffers are wiped once
+   * the redactor has built its patterns.
+   */
+  async redactor() {
+    return this.serial(() => {
+      const active = this.active
+      if (!active?.body.items.length) return undefined
+      const sources: RedactionSource[] = []
+      try {
+        for (const item of active.body.items) {
+          const dek = unwrapKey(active.key, item.key, itemAad(item.id, item.valueVersion, "key"))
+          try { sources.push({ variable: item.variable, value: decrypt(dek, item.value, itemAad(item.id, item.valueVersion)) }) }
+          finally { dek.fill(0) }
+        }
+        return makeRedactor(sources)
+      } finally {
+        for (const source of sources) source.value.fill(0)
+      }
+    })
   }
 
   // Trusted in-process callers only. This is not an agent or RPC contract.

@@ -41,8 +41,13 @@ agent-visible metadata.
   token scope before authorizing a recipe. Cancellation does not undo a dispatch
   an endpoint already accepted.
 - Redaction tests cover literal, base64, base64url, URL-encoded and hex forms.
-  They do not prove arbitrary transforms are safe. The shared host has no
-  general-purpose credential scrubber on which a recipe can depend.
+  They do not prove arbitrary transforms are safe.
+- While the vault is unlocked, a global `tool.execute.after` hook rewrites known
+  values in every tool's result and error to `[REDACTED:VARIABLE]` before the
+  model and transcript see them. It decrypts the stored values for each call
+  and wipes the buffers once its patterns are built. It is inactive while the
+  vault is locked, and it cannot cover shell spools or other host-side copies
+  made before the hook runs. Recipes must not depend on it.
 - Lock releases and wipes owned key/value buffers, not all JavaScript strings
   or native runtime copies. The vault is not a sandbox against the same OS
   account, an administrator, debugger, compromised host or compromised

@@ -4,6 +4,8 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { RecipeTools, type Invocation } from "./tools"
 import { Vault } from "./vault"
+import { scrubAfter, type AfterInput } from "./scrub"
+import { Error as ToolError } from "@opencode/plugin/promise/tool"
 
 const fixturePassphrase = "synthetic fixture only"
 const value = Buffer.from("fixture_credential_canary")
@@ -136,4 +138,38 @@ test("cancelled tool cannot dispatch", async () => {
   const { tools, calls } = await fixture()
   await tools.run({ recipe: recipe.id }, { ...context, signal: AbortSignal.abort() })
   expect(calls.adapter).toBe(0)
+})
+
+test("scrubber rewrites a canary in a fake read result's content, output and error.message", async () => {
+  const { vault } = await fixture()
+  const redact = await vault.redactor()
+  expect(redact).toBeDefined()
+  const raw = value.toString(), marker = "[REDACTED:CI_TOKEN]"
+  const completed: AfterInput = { status: "completed", result: {
+    content: [{ type: "text", text: `line ${raw}` }], output: { text: raw, nested: [Buffer.from(raw).toString("base64")] },
+    metadata: { preview: raw },
+  } }
+  scrubAfter(completed, redact!)
+  const text = JSON.stringify(completed)
+  expect(text).not.toContain(raw)
+  expect(text).not.toContain(Buffer.from(raw).toString("base64"))
+  expect(completed).toEqual({ status: "completed", result: {
+    content: [{ type: "text", text: `line ${marker}` }], output: { text: marker, nested: [marker] }, metadata: { preview: marker },
+  } })
+  const stringContent: AfterInput = { status: "completed", result: { content: `read: ${raw}` } }
+  scrubAfter(stringContent, redact!)
+  expect(stringContent).toEqual({ status: "completed", result: { content: `read: ${marker}` } })
+  const failed: AfterInput = { status: "error", error: new ToolError({ message: `cannot read ${raw}`, metadata: { path: raw }, error: new Error(raw) }) }
+  scrubAfter(failed, redact!)
+  if (failed.status !== "error") throw new Error("expected error")
+  expect(failed.error).toBeInstanceOf(ToolError)
+  expect(failed.error.message).toBe(`cannot read ${marker}`)
+  expect(failed.error.metadata).toEqual({ path: marker })
+  expect(failed.error.error).toBeUndefined()
+})
+test("scrubber set is empty after lock", async () => {
+  const { vault } = await fixture()
+  expect(await vault.redactor()).toBeDefined()
+  await vault.lock()
+  expect(await vault.redactor()).toBeUndefined()
 })

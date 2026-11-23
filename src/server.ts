@@ -4,6 +4,7 @@ import { isolatedProfile } from "./isolation"
 import { ManagementError, VaultManagement } from "./management"
 import { dispatchBuild } from "./recipes"
 import { SecretsRpc } from "./rpc"
+import { scrubAfter, type AfterInput } from "./scrub"
 import { RecipeTools } from "./tools"
 import { Vault } from "./vault"
 
@@ -104,6 +105,12 @@ export async function setupSecrets(ctx: Context, transport?: typeof fetch) {
         execute: async (input, context) => ({ content: JSON.stringify(await tools.run(input, context)) }) })
       editor.add({ name: "request", options, description: "Ask the owner to add a credential by its alias, never its value.", input: toolInput("variable"),
         execute: async (input, context) => ({ content: JSON.stringify(await tools.request(input, context)) }) })
+    }))
+    // Global after-tool scrubber: defense in depth for accidental disclosure in
+    // any tool's result or error. Inactive while the vault is locked.
+    registrations.push(await ctx.tool.hook("execute.after", async (input) => {
+      const redact = await vault.redactor().catch(() => undefined)
+      if (redact) scrubAfter(input as AfterInput, redact)
     }))
   } catch {
     await dispose()
