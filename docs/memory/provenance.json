@@ -1,0 +1,134 @@
+{
+  "notes": {
+    "credential-policy": {
+      "applied": "2026-11-23T05:45:16+00:00",
+      "note_sha256": "8c981734775907ffc5a1cf222b2432cc871f8a8741d440e9b171d9ac094aa9ba",
+      "origin": "user-instruction",
+      "review": {
+        "basis": "user-instruction",
+        "recorded": "2026-11-23T05:45:16+00:00",
+        "reference": "planning conversation 2026-11-22"
+      },
+      "sources": {
+        "src/tools.ts": "15a0c876e6e6ebd28cd1e5fc6abf35bd26e6fe46c47d0de925f9b2f02f1130ad",
+        "src/vault.ts": "37fd07170a522e4f5ae731865a1a9cc341eaf97edc2b19fd2557c991f20470b6"
+      },
+      "updated": "2026-11-22",
+      "verified": "2026-11-23"
+    },
+    "dedicated-tool-original": {
+      "applied": "2026-11-23T05:45:17+00:00",
+      "note_sha256": "5148e3a252e82537d8fe9cf833d7a7d92f8318c4b11d4af530c2cc7663b3ce36",
+      "origin": "user-instruction",
+      "review": {
+        "basis": "user-instruction",
+        "recorded": "2026-11-23T05:45:17+00:00",
+        "reference": "planning conversation 2026-11-22"
+      },
+      "sources": {
+        "SECURITY.md": "7e30813e2711af5f9cfe417a5285aa063c11361d882995ec7d8c293ddab9e75d",
+        "docs/ARCHITECTURE.md": "0024f83cd63b9a753503757e661702591070d82dd11c1d67dd3033314082b4cf"
+      },
+      "updated": "2026-11-22",
+      "verified": "2026-11-23"
+    },
+    "passphrase-vault": {
+      "applied": "2026-11-23T05:45:15+00:00",
+      "note_sha256": "01cc195f54c47d2dda8192cd57d633194ca878906091dcc50ea25b0710684b63",
+      "origin": "user-instruction",
+      "review": {
+        "basis": "user-instruction",
+        "recorded": "2026-11-23T05:45:15+00:00",
+        "reference": "planning conversation 2026-11-22"
+      },
+      "sources": {
+        "src/crypto.ts": "5464f090cf27f4a2ba7dc281955fceb6d3f025a89e142cd29ae1915e5fd2d350",
+        "src/vault.ts": "37fd07170a522e4f5ae731865a1a9cc341eaf97edc2b19fd2557c991f20470b6"
+      },
+      "updated": "2026-11-22",
+      "verified": "2026-11-23"
+    },
+    "private-component": {
+      "applied": "2026-11-23T07:14:32+00:00",
+      "note_sha256": "d6d7b9a339ec218a707cf8afcf70a9ed1a7089e56bcffc98067b4eb21d67ffae",
+      "origin": "user-instruction",
+      "review": {
+        "basis": "user-instruction",
+        "recorded": "2026-11-23T07:14:32+00:00",
+        "reference": "planning conversation 2026-11-22 (existing decision; source hashes revalidated for the build-script-only change)"
+      },
+      "sources": {
+        "docs/PORTING.md": "1f78ba91450f831cae389957360e459352e67e6093605e12f7d99d68da446734",
+        "package.json": "dde7f4273a75ca176771e62b7bee4ac96f9a6a62dcaa974faf0f1f0cc7df4803"
+      },
+      "updated": "2026-11-22",
+      "verified": "2026-11-23"
+    },
+    "project-scope": {
+      "applied": "2026-11-23T05:45:15+00:00",
+      "note_sha256": "0a75f2e174459c10ba2723695e4504ea90d617fb244057293f70e8082cd20729",
+      "origin": "user-instruction",
+      "review": {
+        "basis": "user-instruction",
+        "recorded": "2026-11-23T05:45:15+00:00",
+        "reference": "planning conversation 2026-11-22"
+      },
+      "sources": {
+        "src/policy.ts": "166414ede06b7ece9d3b5ea65243bb4a10d0a8fdc0394096955b2ffcf6ed96a9",
+        "src/vault.ts": "37fd07170a522e4f5ae731865a1a9cc341eaf97edc2b19fd2557c991f20470b6"
+      },
+      "updated": "2026-11-22",
+      "verified": "2026-11-23"
+    },
+    "shell-delivery-proposal": {
+      "applied": "2026-11-23T05:45:15+00:00",
+      "note_sha256": "0ab8fa0414d731cbb92fb4c08ceb4f855e55a59157da91ee51374dd6532f5272",
+      "origin": "user-instruction",
+      "review": {
+        "basis": "user-instruction",
+        "recorded": "2026-11-23T05:45:15+00:00",
+        "reference": "planning conversation 2026-11-22"
+      },
+      "sources": {
+        "SECURITY.md": "7e30813e2711af5f9cfe417a5285aa063c11361d882995ec7d8c293ddab9e75d",
+        "docs/ARCHITECTURE.md": "0024f83cd63b9a753503757e661702591070d82dd11c1d67dd3033314082b4cf"
+      },
+      "updated": "2026-11-22",
+      "verified": "2026-11-23"
+    },
+    "token-only": {
+      "applied": "2026-11-23T07:14:32+00:00",
+      "note_sha256": "b6a4f37afe3eb4581200acdb03889ffaab27300066b82a2e7d1a97eec9f58249",
+      "origin": "user-instruction",
+      "review": {
+        "basis": "user-instruction",
+        "recorded": "2026-11-23T07:14:32+00:00",
+        "reference": "planning conversation 2026-11-22 (existing decision; source hashes revalidated for the build-script-only change)"
+      },
+      "sources": {
+        "README.md": "5a52b909738282800764650a8b0504ac09c8b0dd22bc6b9eb93000530f25e9a7",
+        "src/vault.ts": "37fd07170a522e4f5ae731865a1a9cc341eaf97edc2b19fd2557c991f20470b6"
+      },
+      "updated": "2026-11-22",
+      "verified": "2026-11-23"
+    },
+    "trusted-build-recipes": {
+      "applied": "2026-11-23T05:45:17+00:00",
+      "note_sha256": "e03100711cf0614e96d814ca7b27b5f1b3f0e6949793a05c36c199464dc7d060",
+      "origin": "user-instruction",
+      "review": {
+        "basis": "user-instruction",
+        "recorded": "2026-11-23T05:45:17+00:00",
+        "reference": "Build decision 2026-11-22: How agents use credentials - Trusted build recipes"
+      },
+      "sources": {
+        "SECURITY.md": "7e30813e2711af5f9cfe417a5285aa063c11361d882995ec7d8c293ddab9e75d",
+        "src/recipes.ts": "2ce8df74e65a9ea7c771e54094b9ad53e2ac02c21b91467847030290201ae003",
+        "src/server.ts": "0e56ea95e864bdd7f0544bfb9d95bb90e61dc4e8d4877919090d4965e9449851"
+      },
+      "updated": "2026-11-22",
+      "verified": "2026-11-23"
+    }
+  },
+  "version": 1
+}
