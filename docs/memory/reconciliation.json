@@ -1,0 +1,47 @@
+{
+  "notes": {
+    "credential-policy": {
+      "fingerprint": "57b1c1b2c2b1eb1d2f0082dc6548a8937ca8d95df04acebab6873db28f8b359a",
+      "outcome": "checked",
+      "proposal_sha256": null,
+      "recorded": "2026-11-23T15:35:21+00:00"
+    },
+    "dedicated-tool-original": {
+      "fingerprint": "f94613cd0218b50bb01a65097ce6177c6c6c448cfbd01f544ad155ef5fda7dd1",
+      "outcome": "checked",
+      "proposal_sha256": null,
+      "recorded": "2026-11-23T15:35:20+00:00"
+    },
+    "passphrase-vault": {
+      "fingerprint": "edff42fa5ba5d6f95a4637b5b57df005445f5bd7b7859ae922c043ab7636431b",
+      "outcome": "checked",
+      "proposal_sha256": null,
+      "recorded": "2026-11-23T15:35:21+00:00"
+    },
+    "project-scope": {
+      "fingerprint": "ed868196b0a683ce45f7aaa9e4aa188d942c322167631f87487665db227e52ec",
+      "outcome": "checked",
+      "proposal_sha256": null,
+      "recorded": "2026-11-23T15:35:21+00:00"
+    },
+    "shell-delivery-proposal": {
+      "fingerprint": "83f98b731793a39ea63873d443950a179f54a1d2fcea68cf427c5c37701e78ab",
+      "outcome": "checked",
+      "proposal_sha256": null,
+      "recorded": "2026-11-23T15:35:20+00:00"
+    },
+    "token-only": {
+      "fingerprint": "8c2fbbe52d906814ffff3864d0fa293d75bfc0a26ec3f7501d0bebd2b869157d",
+      "outcome": "checked",
+      "proposal_sha256": null,
+      "recorded": "2026-11-23T15:35:22+00:00"
+    },
+    "trusted-build-recipes": {
+      "fingerprint": "69254ae43afeaab5111aff39e286cb6ce85406a0856850d5ebb900c884fceb80",
+      "outcome": "checked",
+      "proposal_sha256": null,
+      "recorded": "2026-11-23T15:35:22+00:00"
+    }
+  },
+  "version": 1
+}
