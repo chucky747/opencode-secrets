@@ -3,6 +3,7 @@ import { Schema } from "effect"
 import { createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, Show, untrack } from "solid-js"
 import css from "./gui.css?raw"
 import { SecretsRpc } from "./rpc"
+import { addSidebarEntry } from "./sidebar-entry"
 import { credentialRequest, fetchStatus, OPEN_KEYBIND, SERVICE_UNAVAILABLE, type VaultStatus } from "./view-state"
 import { LockView } from "./views/lock"
 import { VaultSettings } from "./views/settings"
@@ -529,6 +530,8 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
         {status() ? status()!.locked ? "Secrets · Locked" : `Secrets · ${status()!.count}` : "Secrets"}
       </ui.Button>,
     })
+
+    addSidebarEntry(ctx, { id: ctx.id, title: "Secrets", icon: "lock", order: 24, panelKey, fallback: () => open() })
 
     createEffect(() => {
       const client = ctx.client
